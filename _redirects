@@ -2,3 +2,16 @@
 # Rewrite (200) rather than redirect so the visitor keeps the tidy /tlc URL
 # and takes one hop to Luma instead of two.
 /tlc    /TLC.html    200
+
+# Collectables: the printed cards say "collectable", so that's the canonical
+# spelling. Send the other spelling, and short links for NFC chips, to it.
+# For now there's only one card, so the collectables page sends visitors
+# straight to it. 302 (temporary) so browsers don't cache it; the ! forces it
+# over collectables.html, which still exists. Delete these three lines to bring
+# the collectables page back.
+/collectables         /collectables/nfc-001     302!
+/collectables.html    /collectables/nfc-001     302!
+/collectibles         /collectables/nfc-001     302
+/collectibles/*    /collectables/:splat      301
+/nfc-001           /collectables/nfc-001     301
+/nfc001            /collectables/nfc-001     301

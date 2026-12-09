@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9.6 -9.6 19.2 19.2">
+<!-- The sun rays from the back of NFC 001, completed to the full 16 + 16 pattern.
+     Units are the globe radius; the globe sits at 0,0. -->
+<g stroke="#f08381" stroke-linecap="round" fill="none">
+<line x1="-1.621" y1="-0.199" x2="-2.984" y2="-0.366" stroke-width="0.287"/>
+<line x1="-1.422" y1="-0.804" x2="-2.617" y2="-1.480" stroke-width="0.287"/>
+<line x1="-1.006" y1="-1.287" x2="-1.851" y2="-2.369" stroke-width="0.287"/>
+<line x1="-0.437" y1="-1.574" x2="-0.803" y2="-2.897" stroke-width="0.287"/>
+<line x1="0.199" y1="-1.621" x2="0.366" y2="-2.984" stroke-width="0.287"/>
+<line x1="0.804" y1="-1.422" x2="1.480" y2="-2.617" stroke-width="0.287"/>
+<line x1="1.287" y1="-1.006" x2="2.369" y2="-1.851" stroke-width="0.287"/>
+<line x1="1.574" y1="-0.437" x2="2.897" y2="-0.803" stroke-width="0.287"/>
+<line x1="1.621" y1="0.199" x2="2.984" y2="0.366" stroke-width="0.287"/>
+<line x1="1.422" y1="0.804" x2="2.617" y2="1.480" stroke-width="0.287"/>
+<line x1="1.006" y1="1.287" x2="1.851" y2="2.369" stroke-width="0.287"/>
+<line x1="0.437" y1="1.574" x2="0.803" y2="2.897" stroke-width="0.287"/>
+<line x1="-0.199" y1="1.621" x2="-0.366" y2="2.984" stroke-width="0.287"/>
+<line x1="-0.804" y1="1.422" x2="-1.480" y2="2.617" stroke-width="0.287"/>
+<line x1="-1.287" y1="1.006" x2="-2.369" y2="1.851" stroke-width="0.287"/>
+<line x1="-1.574" y1="0.437" x2="-2.897" y2="0.803" stroke-width="0.287"/>
+<line x1="-2.364" y1="-2.283" x2="-6.642" y2="-6.414" stroke-width="0.313"/>
+<line x1="-1.310" y1="-3.014" x2="-3.682" y2="-8.468" stroke-width="0.313"/>
+<line x1="-0.057" y1="-3.286" x2="-0.161" y2="-9.232" stroke-width="0.313"/>
+<line x1="1.205" y1="-3.058" x2="3.384" y2="-8.591" stroke-width="0.313"/>
+<line x1="2.283" y1="-2.364" x2="6.414" y2="-6.642" stroke-width="0.313"/>
+<line x1="3.014" y1="-1.310" x2="8.468" y2="-3.682" stroke-width="0.313"/>
+<line x1="3.286" y1="-0.057" x2="9.232" y2="-0.161" stroke-width="0.313"/>
+<line x1="3.058" y1="1.205" x2="8.591" y2="3.384" stroke-width="0.313"/>
+<line x1="2.364" y1="2.283" x2="6.642" y2="6.414" stroke-width="0.313"/>
+<line x1="1.310" y1="3.014" x2="3.682" y2="8.468" stroke-width="0.313"/>
+<line x1="0.057" y1="3.286" x2="0.161" y2="9.232" stroke-width="0.313"/>
+<line x1="-1.205" y1="3.058" x2="-3.384" y2="8.591" stroke-width="0.313"/>
+<line x1="-2.283" y1="2.364" x2="-6.414" y2="6.642" stroke-width="0.313"/>
+<line x1="-3.014" y1="1.310" x2="-8.468" y2="3.682" stroke-width="0.313"/>
+<line x1="-3.286" y1="0.057" x2="-9.232" y2="0.161" stroke-width="0.313"/>
+<line x1="-3.058" y1="-1.205" x2="-8.591" y2="-3.384" stroke-width="0.313"/>
+</g>
+</svg>

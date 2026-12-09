@@ -1,0 +1,1127 @@
+/* ==========================================================================
+   FOF Mumbai · Collectables
+   Shared by /collectables and every /collectables/<card> page.
+
+   Follows the brand kit at /brand:
+   - type: Figma Sans (Text cut), Regular and Bold only
+   - colour: the chapter + core palette below, flat blocks, no tints of our own
+   - chrome: the site's floating white nav, dotted page background, black footer
+   The card artwork keeps its printed colours; everything around it uses the
+   brand hexes.
+   ========================================================================== */
+
+@font-face {
+	font-family: "Figma Sans";
+	src: url("../Figma-Sans-Text-Regular.otf") format("opentype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Figma Sans";
+	src: url("../Figma-Sans-Text-Regular-Oblique.otf") format("opentype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Figma Sans";
+	src: url("../Figma-Sans-Text-Bold.otf") format("opentype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Figma Sans";
+	src: url("../Figma-Sans-Text-Bold-Oblique.otf") format("opentype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	/* chapter colours */
+	--blue: #4d49fc;
+	--dark-blue: #122f76;
+	--coral: #ff7676;
+	--green: #24cb71;
+	--lime: #e4ff97;
+	--orange: #ff7237;
+	--maroon: #721c1c;
+	/* core colours */
+	--black: #1e1e1e;
+	--white: #ffffff;
+	--off-white: #f5f5f5;
+	/* text greys and borders, as styles.css uses them */
+	--text: #5b5757;
+	--line: #a2a2a2;
+
+	--font: "Figma Sans", "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--wrap: min(1120px, calc(100% - 3rem));
+	--radius: 1rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+/* the dotted canvas every page on the site sits on */
+body {
+	margin: 0;
+	font-family: var(--font);
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--black);
+	background-color: var(--white);
+	background-image: radial-gradient(circle at 1.5px 1.5px, rgb(221 221 221) 1.5px, transparent 0);
+	background-size: 30px 30px;
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+	margin: 0;
+}
+
+ol,
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 3px;
+}
+
+.wrap {
+	width: var(--wrap);
+	margin-inline: auto;
+}
+
+/* small caps label, the way /brand sets swatch names */
+.eyebrow {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.section-title {
+	color: var(--dark-blue);
+	font-size: clamp(2rem, 4.4vw, 3rem);
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+}
+
+.section-lede {
+	max-width: 38rem;
+	margin-top: 1rem;
+	color: var(--text);
+	font-size: 1.125rem;
+}
+
+.on-dark .section-title {
+	color: var(--white);
+}
+
+.on-dark .section-lede {
+	color: rgb(255 255 255 / 0.8);
+}
+
+/* ---------- Living with styles.css ----------
+   The nav, footer and scroll-to-top button come from the site stylesheet,
+   exactly as on every other page. These undo the parts of it that would
+   otherwise reach into the collectables layout. */
+
+h1,
+h2,
+h3 {
+	font-weight: 700;
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3 {
+	color: inherit;
+}
+
+.section-title {
+	margin-bottom: 0;
+	text-align: inherit;
+}
+
+/* ---------- Buttons (the site's black and brand-blue buttons) ---------- */
+
+.btn-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	padding: 0.9rem 2rem;
+	border: 2px solid var(--black);
+	border-radius: 0.75rem;
+	background: var(--black);
+	color: var(--white);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	text-decoration: none;
+	transition: border-radius 0.3s ease;
+}
+
+.btn--blue {
+	border-color: var(--blue);
+	background: var(--blue);
+}
+
+.btn svg {
+	position: absolute;
+	left: 0.75rem;
+	width: 20px;
+	height: 20px;
+	opacity: 0;
+	transform: translateX(-30px);
+	transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.btn span {
+	transition: transform 0.3s ease;
+}
+
+.btn:hover {
+	border-radius: 0;
+}
+
+.btn:hover svg {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+.btn:hover span {
+	transform: translateX(10px);
+}
+
+/* ---------- Sunburst: the rays from the card back (rays.svg), behind the index title ---------- */
+
+.shelf-hero__rays {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: max(1100px, 140%);
+	max-width: none;
+	height: auto;
+	translate: -50% -50%;
+	opacity: 0.25;
+	pointer-events: none;
+}
+
+/* ---------- The card (3D, flippable) ---------- */
+
+.card3d {
+	--rx: 0deg;
+	--ry: 0deg;
+	position: relative;
+	width: min(330px, 74vw);
+	aspect-ratio: 53.98 / 85.6;
+	padding: 0;
+	border: 0;
+	background: none;
+	perspective: 1400px;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.card3d__body {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+	transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip, 0deg)));
+	transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card3d.is-tilting .card3d__body {
+	transition: transform 0.12s linear;
+}
+
+.card3d.is-flipped {
+	--flip: 180deg;
+}
+
+.card3d__face {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 5.9% / 3.72%; /* ID-1 corner radius: 3.18 mm */
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	box-shadow:
+		0 30px 60px -18px rgb(0 0 0 / 0.6),
+		0 12px 24px -12px rgb(0 0 0 / 0.45);
+}
+
+.card3d__face img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.card3d__face--back {
+	transform: rotateY(180deg);
+}
+
+/* soft light that follows the pointer */
+.card3d__face::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgb(255 255 255 / 0.22), transparent 55%);
+	mix-blend-mode: soft-light;
+	pointer-events: none;
+}
+
+.flip-hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.75rem;
+	padding: 0.6rem 1.1rem;
+	border: 1px solid rgb(255 255 255 / 0.4);
+	border-radius: 0.75rem;
+	background: transparent;
+	color: var(--white);
+	font: 700 0.8125rem/1 var(--font);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.flip-hint:hover {
+	background: rgb(255 255 255 / 0.1);
+}
+
+.flip-hint svg {
+	width: 14px;
+	height: 14px;
+	transition: rotate 0.6s;
+}
+
+.flip-hint[aria-pressed="true"] svg {
+	rotate: 180deg;
+}
+
+/* ==========================================================================
+   Card page (/collectables/nfc-001)
+   ========================================================================== */
+
+.hero {
+	position: relative;
+	overflow: hidden;
+	padding: 9rem 0 5rem;
+	background: var(--maroon);
+	color: var(--white);
+}
+
+.hero__inner {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 3rem;
+	align-items: center;
+	min-height: min(620px, calc(100svh - 14rem));
+}
+
+.hero__eyebrow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--coral);
+}
+
+/* the cursor-label chip from the homepage */
+.chip {
+	flex: none;
+	display: inline-block;
+	padding: 0.3rem 0.6rem;
+	border-radius: 2px;
+	background: var(--chip, var(--blue));
+	color: var(--chip-text, var(--white));
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.hero__title {
+	margin-top: 1.25rem;
+	font-size: clamp(3rem, 7.5vw, 6rem);
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.035em;
+}
+
+.hero__place {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 1.25rem;
+	color: var(--coral);
+	font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
+	font-weight: 700;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+}
+
+.hero__place::before {
+	content: "";
+	width: 3rem;
+	height: 2px;
+	background: currentColor;
+}
+
+.hero__lede {
+	max-width: 34rem;
+	margin-top: 2rem;
+	color: rgb(255 255 255 / 0.85);
+	font-size: 1.1875rem;
+}
+
+.hero__specs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 2rem;
+}
+
+.hero__specs li {
+	padding: 0.4rem 0.75rem;
+	border: 1px solid rgb(255 255 255 / 0.3);
+	border-radius: 0.5rem;
+	color: rgb(255 255 255 / 0.85);
+	font-size: 0.8125rem;
+}
+
+.hero__stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* ---------- Reading the illustration ---------- */
+
+.anatomy {
+	padding: 7rem 0;
+	background: var(--dark-blue);
+	color: var(--white);
+}
+
+.anatomy .eyebrow {
+	color: var(--lime);
+}
+
+.anatomy__grid {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	gap: 4rem;
+	align-items: start;
+	margin-top: 3.5rem;
+}
+
+/* the art sits on the card's own maroon, like a specimen plate */
+.anatomy__figure {
+	position: sticky;
+	top: 7rem;
+	padding: 2rem;
+	border-radius: var(--radius);
+	background: var(--maroon);
+}
+
+.anatomy__art {
+	position: relative;
+}
+
+.anatomy__art img {
+	width: 100%;
+	height: auto;
+}
+
+.pin {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	translate: -50% -50%;
+	padding: 0;
+	border: 2px solid var(--maroon);
+	border-radius: 50%;
+	background: var(--lime);
+	color: var(--dark-blue);
+	font: 700 0.8125rem/1 var(--font);
+	cursor: pointer;
+	transition: scale 0.2s, background 0.2s;
+}
+
+.pin::after {
+	content: "";
+	position: absolute;
+	inset: -7px;
+	border: 2px solid var(--lime);
+	border-radius: 50%;
+	opacity: 0;
+	scale: 0.7;
+	transition: opacity 0.25s, scale 0.25s;
+}
+
+.pin:hover,
+.pin.is-active {
+	scale: 1.12;
+	background: var(--coral);
+}
+
+.pin.is-active::after {
+	opacity: 1;
+	scale: 1;
+}
+
+.parts {
+	border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.part {
+	display: grid;
+	grid-template-columns: 2.5rem 1fr;
+	gap: 0.25rem 1rem;
+	padding: 1.4rem 0.75rem 1.4rem 0;
+	border-bottom: 1px solid rgb(255 255 255 / 0.2);
+	transition: background 0.25s, padding 0.25s;
+}
+
+.part.is-active {
+	padding-left: 0.75rem;
+	background: rgb(77 73 252 / 0.35);
+}
+
+.part__num {
+	grid-row: span 2;
+	color: var(--lime);
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1.9;
+}
+
+.part h3 {
+	font-size: 1.1875rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.part p {
+	color: rgb(255 255 255 / 0.8);
+}
+
+/* ---------- Timeline ---------- */
+
+.story {
+	padding: 7rem 0;
+}
+
+.story .eyebrow,
+.facts .eyebrow,
+.outro .eyebrow,
+.shelf .eyebrow {
+	color: var(--blue);
+}
+
+.timeline {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 1.5rem;
+	margin-top: 4rem;
+}
+
+.timeline::before {
+	content: "";
+	position: absolute;
+	top: 0.6rem;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: repeating-linear-gradient(90deg, var(--maroon) 0 6px, transparent 6px 10px);
+}
+
+.timeline li {
+	position: relative;
+	padding-top: 2.5rem;
+}
+
+.timeline li::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1.25rem;
+	height: 1.25rem;
+	border-radius: 3px;
+	background: var(--maroon);
+	box-shadow: 0 0 0 4px var(--white);
+}
+
+.timeline li.is-key::before {
+	background: var(--blue);
+}
+
+.timeline__date {
+	display: block;
+	color: var(--maroon);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.timeline li.is-key .timeline__date {
+	color: var(--blue);
+}
+
+.timeline__year {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 2.25rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.timeline h3 {
+	margin-top: 0.85rem;
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.timeline p {
+	margin-top: 0.4rem;
+	color: var(--text);
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+.underline {
+	text-decoration: underline;
+	text-decoration-color: var(--maroon);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+/* ---------- Numbers (the homepage stat row, on the brand-banner lime) ---------- */
+
+.numbers {
+	padding: 4.5rem 0;
+	background: var(--lime);
+}
+
+.numbers__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	text-align: center;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: 0 1.5rem;
+}
+
+.stat dt {
+	color: var(--text);
+	font-size: 0.875rem;
+}
+
+.stat dd {
+	order: -1;
+	color: var(--black);
+	font-size: clamp(2.5rem, 5vw, 3.5rem);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.stat dd small {
+	font-size: 0.45em;
+	letter-spacing: 0;
+}
+
+/* ---------- Facts ---------- */
+
+.facts {
+	padding: 7rem 0;
+}
+
+.facts__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+	margin-top: 3.5rem;
+}
+
+/* the homepage event card: white, light border, 1rem corners */
+.fact {
+	padding: 1.75rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--white);
+	transition: box-shadow 0.25s, translate 0.25s;
+}
+
+.fact:hover {
+	translate: 0 -3px;
+	box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.25);
+}
+
+.fact h3 {
+	margin-top: 1rem;
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.fact p {
+	margin-top: 0.6rem;
+	color: var(--text);
+}
+
+/* ---------- About the card ---------- */
+
+.object {
+	position: relative;
+	overflow: hidden;
+	padding: 7rem 0;
+	background: var(--black);
+	color: var(--white);
+}
+
+.object .eyebrow {
+	color: var(--coral);
+}
+
+.object__grid {
+	position: relative;
+	display: grid;
+	grid-template-columns: 0.9fr 1.1fr;
+	gap: 4rem;
+	align-items: center;
+}
+
+.object__sides {
+	display: flex;
+	justify-content: center;
+	gap: 1.25rem;
+}
+
+.object__sides figure {
+	width: min(210px, 36vw);
+}
+
+.object__sides figure:first-child {
+	rotate: -4deg;
+	translate: 0 1rem;
+}
+
+.object__sides figure:last-child {
+	rotate: 5deg;
+}
+
+.object__sides img {
+	width: 100%;
+	height: auto;
+	border-radius: 5.9% / 3.72%;
+	box-shadow: 0 24px 40px -16px rgb(0 0 0 / 0.8);
+}
+
+.object__sides figcaption {
+	margin-top: 0.85rem;
+	color: rgb(255 255 255 / 0.55);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.object p {
+	margin-top: 1rem;
+	color: rgb(255 255 255 / 0.8);
+}
+
+.spec {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	margin-top: 2rem;
+	border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.spec dt,
+.spec dd {
+	padding: 0.8rem 0;
+	border-bottom: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.spec dt {
+	padding-right: 2rem;
+	color: var(--coral);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 2;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.spec dd {
+	color: rgb(255 255 255 / 0.9);
+}
+
+.tap-tip {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	margin-top: 2rem;
+	padding: 1.1rem 1.25rem;
+	border-radius: var(--radius);
+	background: var(--blue);
+}
+
+.tap-tip svg {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	color: var(--lime);
+}
+
+.object .tap-tip p {
+	margin: 0;
+	color: var(--white);
+	font-size: 0.9375rem;
+}
+
+/* ---------- Outro ---------- */
+
+.outro {
+	padding: 6rem 0 7rem;
+	text-align: center;
+}
+
+.outro .section-lede {
+	margin-inline: auto;
+}
+
+.outro .btn-row {
+	justify-content: center;
+}
+
+/* ==========================================================================
+   Index page (/collectables)
+   ========================================================================== */
+
+.shelf-hero {
+	position: relative;
+	overflow: hidden;
+	padding: 11rem 0 6rem;
+	background: var(--maroon);
+	color: var(--white);
+	text-align: center;
+}
+
+.shelf-hero__inner {
+	position: relative;
+}
+
+.shelf-hero .eyebrow {
+	color: var(--coral);
+}
+
+.shelf-hero h1 {
+	margin-top: 1rem;
+	font-size: clamp(2.75rem, 11vw, 7rem);
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+}
+
+.shelf-hero p {
+	max-width: 36rem;
+	margin: 1.75rem auto 0;
+	color: rgb(255 255 255 / 0.85);
+	font-size: 1.1875rem;
+}
+
+.shelf {
+	padding: 6rem 0 7rem;
+}
+
+.shelf__head {
+	padding-bottom: 1.25rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.shelf__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 3rem 2rem;
+	margin-top: 3rem;
+}
+
+.item {
+	display: flex;
+	flex-direction: column;
+	color: inherit;
+	text-decoration: none;
+}
+
+.item__card {
+	position: relative;
+	aspect-ratio: 53.98 / 85.6;
+	border-radius: 5.9% / 3.72%;
+	transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.item__card img {
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	box-shadow: 0 22px 36px -18px rgb(30 30 30 / 0.55);
+}
+
+a.item:hover .item__card,
+a.item:focus-visible .item__card {
+	translate: 0 -8px;
+	rotate: -2deg;
+}
+
+a.item:focus-visible {
+	outline: none;
+}
+
+a.item:focus-visible .item__card {
+	outline: 2px solid var(--blue);
+	outline-offset: 6px;
+}
+
+.item__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.25rem;
+	color: var(--maroon);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* the "New Event" pill from the homepage */
+.item__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	background: var(--off-white);
+	color: var(--black);
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.item__status::before {
+	content: "";
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--green);
+}
+
+.item h3 {
+	margin-top: 0.4rem;
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.item p {
+	margin-top: 0.3rem;
+	color: var(--text);
+}
+
+.item__cta {
+	margin-top: 0.75rem;
+	color: var(--blue);
+	font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+	.hero__inner,
+	.anatomy__grid,
+	.object__grid {
+		grid-template-columns: 1fr;
+	}
+
+	/* one column: the "NFC 001" line first, then the card, then the title
+	   and copy. display: contents lets the copy's children take part in the
+	   ordering; their own margins do the spacing, so no grid gap. */
+	.hero__inner {
+		min-height: 0;
+		gap: 0;
+	}
+
+	.hero__copy {
+		display: contents;
+	}
+
+	.hero__eyebrow {
+		order: -2;
+	}
+
+	.hero__stage {
+		order: -1;
+		margin: 1.75rem 0 1.5rem;
+	}
+
+	.anatomy__figure {
+		position: relative;
+		top: 0;
+	}
+
+	.timeline {
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem 1.5rem;
+	}
+
+	.timeline::before {
+		display: none;
+	}
+
+	.numbers__grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem 0;
+	}
+
+	.facts__grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 600px) {
+	.hero {
+		padding-top: 7.5rem;
+	}
+
+	.hero__lede {
+		font-size: 1.0625rem;
+	}
+
+	.anatomy,
+	.story,
+	.facts,
+	.object {
+		padding: 5rem 0;
+	}
+
+	.anatomy__figure {
+		padding: 1rem;
+	}
+
+	.pin {
+		width: 24px;
+		height: 24px;
+		font-size: 0.6875rem;
+	}
+
+	.timeline,
+	.facts__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.stat {
+		padding: 0 0.75rem;
+	}
+
+	.shelf-hero {
+		padding-top: 9rem;
+	}
+
+	.shelf__grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem 1rem;
+	}
+
+	.item h3 {
+		font-size: 1.125rem;
+	}
+
+	.item__meta {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.4rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
