@@ -258,7 +258,7 @@ h3 {
 	--ry: 0deg;
 	position: relative;
 	width: min(330px, 74vw);
-	aspect-ratio: 53.98 / 85.6;
+	aspect-ratio: 1198 / 2000; /* the card artwork's own proportions */
 	padding: 0;
 	border: 0;
 	background: none;
@@ -924,7 +924,7 @@ h3 {
 
 .item__card {
 	position: relative;
-	aspect-ratio: 53.98 / 85.6;
+	aspect-ratio: 1198 / 2000; /* the card artwork's own proportions */
 	border-radius: 5.9% / 3.72%;
 	transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
