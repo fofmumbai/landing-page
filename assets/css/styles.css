@@ -958,6 +958,13 @@ body.modal-open {
   padding: 0 1.1rem;
 }
 
+/* On its own (no Register button beside it to stretch to), keep the
+   arrow button the same square box */
+.two__buttons > .home__button__2:only-child {
+  aspect-ratio: 1;
+  margin-left: 0;
+}
+
 /* DISABLED BUTTON */
 .disabled {
   background-color: #d4d4d4;
