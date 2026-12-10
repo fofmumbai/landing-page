@@ -1040,13 +1040,35 @@ a.item:focus-visible .item__card {
 		top: 0;
 	}
 
+	/* tablets and phones: the timeline runs down the page, one entry per
+	   row, with the dotted line linking each marker to the next one */
 	.timeline {
-		grid-template-columns: 1fr 1fr;
-		gap: 2.5rem 1.5rem;
+		grid-template-columns: 1fr;
+		gap: 2.25rem;
+		padding-left: 2.5rem;
 	}
 
 	.timeline::before {
 		display: none;
+	}
+
+	.timeline li {
+		padding-top: 0;
+	}
+
+	.timeline li::before {
+		top: 0.05rem;
+		left: -2.5rem;
+	}
+
+	.timeline li:not(:last-child)::after {
+		content: "";
+		position: absolute;
+		top: 1.6rem;
+		bottom: calc(-2.25rem + 0.25rem);
+		left: calc(-2.5rem + 0.625rem - 1px);
+		width: 2px;
+		background: repeating-linear-gradient(180deg, var(--maroon) 0 6px, transparent 6px 10px);
 	}
 
 	.numbers__grid {
@@ -1085,7 +1107,6 @@ a.item:focus-visible .item__card {
 		font-size: 0.6875rem;
 	}
 
-	.timeline,
 	.facts__grid {
 		grid-template-columns: 1fr;
 	}
