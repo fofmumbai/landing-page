@@ -129,7 +129,7 @@ main {
   border-radius: 4px;
 }
 
-/* section links + Register: hidden at the top, fade in once scrolled */
+/* section links: hidden at the top, fade in once scrolled */
 .topnav {
   display: flex;
   align-items: center;
@@ -182,22 +182,6 @@ main {
   transform: scaleX(1);
 }
 
-.topnav__cta {
-  padding: 9px 16px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-  background: var(--maroon);
-  border-radius: 8px;
-  box-shadow: 0 3px 0 var(--maroon-dark);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.topnav__cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--maroon-dark);
-}
 
 .topnav a:focus-visible,
 .topnav__toggle:focus-visible {
@@ -2301,13 +2285,6 @@ main {
 
   .topnav__list a::after {
     display: none;
-  }
-
-  .topnav__cta {
-    margin-top: 16px;
-    padding: 12px 16px;
-    text-align: center;
-    font-size: 16px;
   }
 }
 

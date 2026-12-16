@@ -75,7 +75,6 @@
 					<li><a href="#faqs">FAQs</a></li>
 					<li><a href="#partner">Partner</a></li>
 				</ul>
-				<a class="topnav__cta" href="https://forms.gle/Ne1Rhau66Dis3J9f7" target="_blank" rel="noopener">Register</a>
 			</nav>
 		</div>
 	</header>
@@ -96,12 +95,6 @@
 							<img src="assets/wireframed26/date-banner.svg" width="1073" height="228"
 								alt="12 Dec 2026, 10 AM to 7 PM. In partnership with DevX and Indirepair.">
 						</p>
-
-						<a class="btn-register" href="https://forms.gle/Ne1Rhau66Dis3J9f7" target="_blank" rel="noopener">
-							<img src="assets/wireframed26/flower.svg" alt="">
-							Register Your Team
-							<img src="assets/wireframed26/flower.svg" alt="">
-						</a>
 					</div>
 
 					<div class="hero__art">
@@ -990,7 +983,6 @@
 		// Analytics: Clarity custom events, filterable in the Clarity dashboard
 		// (Filters > Custom events / Custom tags). One listener for the page;
 		// it runs after each element's own click handler.
-		//   register_team_click  tag register_source: navbar | hero
 		//   partner_click
 		//   faq_open             tag faq_question: the question text
 		//   sponsor_stamp_flip   tag mumbai_fact: #1-#6
@@ -1006,9 +998,7 @@
 				var el = e.target.closest ? e.target.closest('a, button') : null;
 				if (!el) return;
 
-				if (el.matches('.topnav__cta')) track('register_team_click', 'register_source', 'navbar');
-				else if (el.matches('.btn-register:not(.partner__btn)')) track('register_team_click', 'register_source', 'hero');
-				else if (el.matches('.partner__btn')) track('partner_click');
+				if (el.matches('.partner__btn')) track('partner_click');
 				else if (el.matches('.faq__btn')) {
 					// the accordion has already toggled it: only count opens
 					if (el.getAttribute('aria-expanded') === 'true') {
