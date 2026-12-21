@@ -262,20 +262,19 @@ h3 {
 	padding: 0;
 	border: 0;
 	background: none;
-	perspective: 1400px;
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
 }
 
+/* Each face is turned on its own, with its own perspective, rather than
+   sharing one preserve-3d body: Firefox flattens 3D inside a <button>, which
+   showed the front mirrored instead of the back. */
 .card3d__body {
 	position: absolute;
 	inset: 0;
-	transform-style: preserve-3d;
-	transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip, 0deg)));
-	transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.card3d.is-tilting .card3d__body {
+.card3d.is-tilting .card3d__face {
 	transition: transform 0.12s linear;
 }
 
@@ -290,6 +289,8 @@ h3 {
 	border-radius: 5.9% / 3.72%; /* ID-1 corner radius: 3.18 mm */
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
+	transform: perspective(1400px) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip, 0deg)));
+	transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 	box-shadow:
 		0 30px 60px -18px rgb(0 0 0 / 0.6),
 		0 12px 24px -12px rgb(0 0 0 / 0.45);
@@ -302,7 +303,7 @@ h3 {
 }
 
 .card3d__face--back {
-	transform: rotateY(180deg);
+	transform: perspective(1400px) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip, 0deg) + 180deg));
 }
 
 /* soft light that follows the pointer */
