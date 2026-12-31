@@ -416,7 +416,8 @@
             <!-- Every logo sits in the same 163x43 box. The Cloudinary SVGs already have
                  that padding built in; for tightly cropped files, set --logo-width to
                  the share of the box the logo should fill. -->
-            <!-- Tabs: without JavaScript the tab bar stays hidden and every group shows. -->
+            <!-- Tabs: without JavaScript the tab bar stays hidden and every group shows.
+                 Logos load with the page, not lazily, so a tab never opens empty. -->
             <div class="partners-tabs" role="tablist" aria-label="Partner categories" hidden>
                 <button type="button" class="partners-tab" role="tab" id="partners-tab-org" aria-controls="partners-org" aria-selected="true">Organisations</button>
                 <button type="button" class="partners-tab" role="tab" id="partners-tab-product" aria-controls="partners-product" aria-selected="false" tabindex="-1">Products</button>
@@ -430,47 +431,47 @@
                     <ul class="partners-grid">
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://fractal.ai/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712164/fractal_vua8wy.svg" alt="Fractal" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712164/fractal_vua8wy.svg" alt="Fractal" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.devx.work/" target="_blank" rel="noopener">
-                                <img src="assets/wireframed26/partner-devx.png" alt="DevX" width="302" height="94" style="--logo-width: 66%" loading="lazy" decoding="async">
+                                <img src="assets/wireframed26/partner-devx.png" alt="DevX" width="302" height="94" style="--logo-width: 66%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://f1studioz.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/f1studioz.png" alt="f1Studioz" width="900" height="330" style="--logo-width: 72%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/f1studioz.png" alt="f1Studioz" width="520" height="191" style="--logo-width: 72%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.fynd.com/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712164/fynd_xfvvzf.svg" alt="Fynd" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712164/fynd_xfvvzf.svg" alt="Fynd" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://canvs.in/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/canvs.png" alt="Canvs" width="719" height="166" style="--logo-width: 80%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/canvs.png" alt="Canvs" width="520" height="120" style="--logo-width: 80%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.pixeldust.in/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/pixeldust.png" alt="Pixeldust" width="1027" height="256" style="--logo-width: 80%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/pixeldust.png" alt="Pixeldust" width="520" height="130" style="--logo-width: 80%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.browserstack.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/browserstack.svg" alt="BrowserStack" width="179" height="31" style="--logo-width: 95%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/browserstack.svg" alt="BrowserStack" width="179" height="31" style="--logo-width: 95%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://humanx.io/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/humanx.png" alt="HumanX" width="900" height="354" style="--logo-width: 62%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/humanx.png" alt="HumanX" width="520" height="205" style="--logo-width: 62%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.pineapple.design" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712168/pineapple_kstdss.svg" alt="Pineapple" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712168/pineapple_kstdss.svg" alt="Pineapple" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                     </ul>
@@ -479,42 +480,42 @@
                     <ul class="partners-grid">
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.logitech.com/" target="_blank" rel="noopener">
-                                <img src="assets/wireframed26/partner-logitech.png" alt="Logitech" width="912" height="277" style="--logo-width: 70%" loading="lazy" decoding="async">
+                                <img src="assets/wireframed26/partner-logitech.png" alt="Logitech" width="912" height="277" style="--logo-width: 70%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://indirepair.com/" target="_blank" rel="noopener">
-                                <img src="assets/wireframed26/partner-indirepair.png" alt="IndiRepair" width="434" height="133" style="--logo-width: 76%" loading="lazy" decoding="async">
+                                <img src="assets/wireframed26/partner-indirepair.png" alt="IndiRepair" width="434" height="133" style="--logo-width: 76%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://rodanotes.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/roda.svg" alt="Roda" width="175" height="43" style="--logo-width: 66%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/roda.svg" alt="Roda" width="175" height="43" style="--logo-width: 66%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://atypiicalbeauty.com/" target="_blank" rel="noopener">
-                                <img src="assets/wireframed26/partner-atypical.png" alt="Atypiical" width="777" height="227" style="--logo-width: 73%" loading="lazy" decoding="async">
+                                <img src="assets/wireframed26/partner-atypical.png" alt="Atypiical" width="777" height="227" style="--logo-width: 73%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://lottiefiles.com/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712165/lottie_suscpk.svg" alt="LottieFiles" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712165/lottie_suscpk.svg" alt="LottieFiles" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://webflow.com/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712169/webflow_unxwfw.svg" alt="Webflow" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712169/webflow_unxwfw.svg" alt="Webflow" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://adplist.org/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712161/adplist_uw9lrq.svg" alt="ADPList" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712161/adplist_uw9lrq.svg" alt="ADPList" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://fueler.io/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/fueler.png" alt="Fueler" width="808" height="219" style="--logo-width: 78%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/fueler.png" alt="Fueler" width="520" height="141" style="--logo-width: 78%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
 
@@ -541,22 +542,22 @@
                     <ul class="partners-grid">
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://adi.org.in/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/adi-mumbai.png" alt="ADI Mumbai" width="255" height="173" style="--logo-width: 40%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/adi-mumbai.png" alt="ADI Mumbai" width="255" height="173" style="--logo-width: 40%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://servicedesignindia.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/sdd-india.png" alt="SDD India" width="161" height="167" style="--logo-width: 32%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/sdd-india.png" alt="SDD India" width="161" height="167" style="--logo-width: 32%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.employed.world/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/employed-world.png" alt="Employed.world" width="256" height="256" style="--logo-width: 32%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/employed-world.png" alt="Employed.world" width="256" height="256" style="--logo-width: 32%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://ixdf.org/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/ixdf-mumbai.png" alt="IxDF Mumbai" width="315" height="106" style="--logo-width: 88%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/ixdf-mumbai.png" alt="IxDF Mumbai" width="315" height="106" style="--logo-width: 88%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                     </ul>
@@ -565,42 +566,42 @@
                     <ul class="partners-grid">
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://bombaysweetshop.com" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1745084210/bss_k4esdu.svg" alt="Bombay Sweet Shop" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1745084210/bss_k4esdu.svg" alt="Bombay Sweet Shop" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://abcoffee.in/" target="_blank" rel="noopener">
-                                <img src="assets/wireframed26/partner-abcoffee.png" alt="ab.coffee" width="778" height="130" style="--logo-width: 82%" loading="lazy" decoding="async">
+                                <img src="assets/wireframed26/partner-abcoffee.png" alt="ab.coffee" width="778" height="130" style="--logo-width: 82%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://snak.co.in/" target="_blank" rel="noopener">
-                                <img src="assets/wireframed26/partner-snak.png" alt="Snak" width="312" height="157" style="--logo-width: 40%" loading="lazy" decoding="async">
+                                <img src="assets/wireframed26/partner-snak.png" alt="Snak" width="312" height="157" style="--logo-width: 40%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://eatmadmix.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/madmix.png" alt="Madmix" width="900" height="237" style="--logo-width: 72%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/madmix.png" alt="Madmix" width="520" height="137" style="--logo-width: 72%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://drinkmisfits.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/misfits.png" alt="Misfits" width="413" height="191" style="--logo-width: 54%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/misfits.png" alt="Misfits" width="413" height="191" style="--logo-width: 54%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.getphab.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/phab.png" alt="Phab" width="900" height="363" style="--logo-width: 56%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/phab.png" alt="Phab" width="520" height="210" style="--logo-width: 56%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://bombaysnackingcompany.com/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/bombay-snacking-co.png" alt="Bombay Snacking Co" width="900" height="431" style="--logo-width: 55%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/bombay-snacking-co.png" alt="Bombay Snacking Co" width="520" height="249" style="--logo-width: 55%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.enlite.co.in/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/enlite.png" alt="Enlite" width="600" height="309" style="--logo-width: 53%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/enlite.png" alt="Enlite" width="520" height="268" style="--logo-width: 53%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                     </ul>
@@ -609,22 +610,22 @@
                     <ul class="partners-grid">
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://atlasuniversity.edu.in/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/atlas.svg" alt="ATLAS SkillTech University" width="318" height="186" style="--logo-width: 52%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/atlas.svg" alt="ATLAS SkillTech University" width="318" height="186" style="--logo-width: 52%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://ecole-intuit-lab.co.in/" target="_blank" rel="noopener">
-                                <img src="assets/img/partners/ecole.png" alt="École Intuit Lab" width="564" height="256" style="--logo-width: 55%" loading="lazy" decoding="async">
+                                <img src="assets/img/partners/ecole.png" alt="École Intuit Lab" width="520" height="236" style="--logo-width: 55%" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://letsupgrade.in/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712165/letsupgrade_xuvmt2.svg" alt="LetsUpgrade" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712165/letsupgrade_xuvmt2.svg" alt="LetsUpgrade" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                         <li class="partner-logo">
                             <a class="partner-logo__box" href="https://www.somaiya.edu/en/" target="_blank" rel="noopener">
-                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712168/ssd_jwvlee.svg" alt="Somaiya School of Design" width="163" height="43" loading="lazy" decoding="async">
+                                <img src="https://res.cloudinary.com/dfw2ve6i6/image/upload/v1732712168/ssd_jwvlee.svg" alt="Somaiya School of Design" width="163" height="43" fetchpriority="low" decoding="sync">
                             </a>
                         </li>
                     </ul>
