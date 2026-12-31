@@ -66,7 +66,7 @@ body {
   margin: var(--header-height) 0 0 0;
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
-  /* background-color: var(--body-color); */
+  background-color: var(--body-color);
   color: var(--text-color);
   line-height: 1.6;
   background-image: radial-gradient(
@@ -1092,67 +1092,122 @@ body.modal-open {
   margin-bottom: 2rem;
 }
 
+.partners-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+.partners-tabs[hidden] {
+  display: none;
+}
+
+.partners-tab {
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid #000;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  color: #000;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.partners-tab:hover {
+  background-color: #eee;
+}
+
+.partners-tab[aria-selected="true"] {
+  background-color: #000;
+  color: #fff;
+}
+
+.partners-tab:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 3px;
+}
+
+/* Room for two rows, so the page doesn't jump between tabs */
+.partners-panels {
+  min-height: 8.25rem;
+}
+
+.partners-tabs[hidden] + .partners-panels .partners-panel + .partners-panel {
+  margin-top: 2.5rem;
+}
+
+.partners-panel:not([hidden]) {
+  animation: partners-fade 0.4s ease;
+}
+
+@keyframes partners-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-panel:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* Flex rather than grid, so a part-filled last row stays centred */
 .partners-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  align-items: center;
-  justify-items: center;
+  --cols: 4;
+  --gap: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .partner-logo {
-  position: relative;
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
 }
 
-.partner-logo a {
+.partner-logo__box {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 100%;
-  text-decoration: none;
+  max-width: 170px;
+  aspect-ratio: 163 / 43;
+  margin: 0 auto;
 }
 
 .partner-logo img {
-  max-width: 100%;
+  width: var(--logo-width, 100%);
   height: auto;
-  width: 170px;
-  filter: grayscale(0%);
-  transition: all 0.3s ease;
+  transition: filter 0.3s ease, transform 0.3s ease;
 }
 
 .partner-logo a:hover img {
-  filter: grayscale(1000%);
-  opacity: 1;
+  filter: grayscale(100%);
   transform: translateY(-2px);
 }
 
-/* tooltip */
-/* .partner-logo a::after {
-  content: attr(data-partner);
-  position: absolute;
-  bottom: -50px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: rgba(0, 0, 0, 0.8);
-  color: white;
-  padding: 4px 8px;
+.partner-logo a:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 6px;
   border-radius: 4px;
-  font-size: 12px;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-} */
-
-.partner-logo a:hover::after {
-  opacity: 1;
-  visibility: visible;
 }
 
-/* Media Queries */
-@media screen and (max-width: 768px) {
+.home__button.partners-cta {
+  margin-top: 3rem;
+}
+
+@media screen and (max-width: 600px) {
   .partners-grid {
-    grid-template-columns: repeat(3, 1fr);
+    --cols: 2;
+    --gap: 2rem;
   }
 }
 
