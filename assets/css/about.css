@@ -216,6 +216,19 @@
 }
 
 @media screen and (min-width: 768px) {
+  /* Core team: three on the first row, two centred on the second.
+     Six tracks, two per card, so the second row can start one track in. */
+  .thirdfold__container.networking__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .networking__grid .thirdfold__data {
+    grid-column: span 2;
+  }
+
+  .networking__grid .thirdfold__data:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
 }
 
 @media screen and (min-width: 968px) {
